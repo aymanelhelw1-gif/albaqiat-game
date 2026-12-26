@@ -22,7 +22,7 @@ jobs:
           npx cap add android
       - name: Icon, orientation, version
         run: |
-          R=android/app/src/main/res
+          R=android/app/src/main/res; which convert || (sudo apt-get update && sudo apt-get install -y imagemagick)
           rm -rf $R/mipmap-anydpi-v26
           for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
             for n in ic_launcher ic_launcher_round ic_launcher_foreground; do
